@@ -55,8 +55,14 @@ nav a{text-decoration:none;font-size:14px;opacity:.85;padding:6px 0}nav a:hover{
 .c1{animation:drift 26s linear infinite}
 .c2{animation:drift 38s linear infinite;animation-delay:-12s}
 @keyframes drift{from{transform:translate(-80px,150px)}to{transform:translate(620px,118px)}}
-.trail-bed{fill:none;stroke:#0a1c38;stroke-width:8;stroke-linecap:round;opacity:.85}
-.trail-run{fill:none;stroke:#ff6a4d;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 11;animation:climb 1.5s linear infinite}
+.trail-bed{fill:none;stroke:#0a1c38;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.trail-run{fill:none;stroke:#ff6a4d;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:7 11;animation:climb 1.5s linear infinite}
+.phases text{fill:#6f93c6;font:700 11px/1 Inter,sans-serif;letter-spacing:.16em}
+.phases path{stroke:#2a4a7d;stroke-width:1.2}
+.legend text{fill:#7fa3d4;font:400 11.5px/1 Inter,sans-serif}
+.legend text:first-child{font-weight:700;fill:#9fc0ea}
+.camp text{fill:#cfe2fb;font:700 12px/1 Inter,sans-serif;text-anchor:middle;dominant-baseline:central}
+.camp.on text{fill:#fff}
 @keyframes climb{to{stroke-dashoffset:-18}}
 .camp circle{fill:#0b2144;stroke:#cfe2fb;stroke-width:2.2}
 .camp path{fill:none;stroke:#cfe2fb;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -185,44 +191,50 @@ footer small{display:block;margin-top:40px;opacity:.7;font-size:13px}
    <div class="facts"><span>Berkeley, CA</span><span>Graduating Jun 2027</span><span>Available Jul 2027</span></div>
   </div>
   <figure class="pipe" aria-label="An animated climb from base camp to a summit, standing for the path from bench to commercialization">
-   <svg class="scene" viewBox="0 0 560 320" role="img">
+   <svg class="scene" viewBox="0 0 560 390" role="img">
     <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132c54"/><stop offset="1" stop-color="#0b2144"/></linearGradient>
-     <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4f85"/><stop offset="1" stop-color="#16325d"/></linearGradient>
-     <linearGradient id="rock2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22406f"/><stop offset="1" stop-color="#132a4e"/></linearGradient>
-     <radialGradient id="sunglow"><stop offset="0" stop-color="#ff6a4d" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a4d" stop-opacity="0"/></radialGradient>
-     <path id="trail" d="M44 286 C 110 280, 120 252, 170 246 S 214 214, 250 212 S 286 176, 322 170 S 360 128, 396 118 S 430 72, 452 56"/>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16325d"/><stop offset="1" stop-color="#0b2144"/></linearGradient>
+     <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36598f"/><stop offset="1" stop-color="#12294c"/></linearGradient>
+     <linearGradient id="rock2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24416f"/><stop offset="1" stop-color="#132a4e"/></linearGradient>
+     <radialGradient id="sunglow"><stop offset="0" stop-color="#ff6a4d" stop-opacity=".5"/><stop offset="1" stop-color="#ff6a4d" stop-opacity="0"/></radialGradient>
+     <path id="trail" d="M52 352 L242 318 L116 272 L300 228 L168 184 L330 142 L400 74"/>
     </defs>
 
-    <rect x="0" y="0" width="560" height="320" rx="12" fill="url(#sky)"/>
-    <circle class="sun" cx="452" cy="56" r="72" fill="url(#sunglow)"/>
-    <circle class="sundisc" cx="452" cy="56" r="17"/>
-    <g class="stars"><circle cx="90" cy="48" r="1.4"/><circle cx="160" cy="30" r="1.1"/><circle cx="250" cy="62" r="1.3"/><circle cx="320" cy="34" r="1"/><circle cx="110" cy="96" r="1.1"/></g>
+    <rect width="560" height="390" rx="12" fill="url(#sky)"/>
+    <circle class="sun" cx="400" cy="74" r="86" fill="url(#sunglow)"/>
+    <g class="stars"><circle cx="70" cy="44" r="1.4"/><circle cx="150" cy="26" r="1.1"/><circle cx="235" cy="58" r="1.3"/><circle cx="492" cy="40" r="1.2"/><circle cx="106" cy="96" r="1"/><circle cx="520" cy="88" r="1.3"/></g>
 
-    <path class="ridge far" d="M0 300 L120 160 L200 230 L300 120 L380 206 L470 96 L560 190 L560 320 L0 320Z"/>
-    <path class="ridge near" d="M0 320 L80 250 L150 282 L240 198 L300 240 L360 170 L420 206 L452 56 L500 150 L560 110 L560 320Z"/>
-    <path class="snow" d="M452 56 L470 110 L458 104 L448 116 L438 102 L428 110Z"/>
+    <path class="ridge far" d="M0 390 L70 250 L130 300 L210 190 L280 262 L350 150 L420 236 L500 120 L560 210 L560 390Z"/>
+    <path class="ridge near" d="M0 390 L80 306 L148 334 L238 232 L298 272 L400 60 L472 188 L520 146 L560 226 L560 390Z"/>
+    <path class="snow" d="M400 60 L424 112 L412 106 L400 120 L388 104 L376 112Z"/>
 
-    <g class="cloud c1"><ellipse cx="0" cy="0" rx="34" ry="8"/><ellipse cx="18" cy="-5" rx="22" ry="7"/></g>
-    <g class="cloud c2"><ellipse cx="0" cy="0" rx="26" ry="6"/><ellipse cx="-14" cy="-4" rx="17" ry="5"/></g>
+    <g class="cloud c1"><ellipse cx="0" cy="0" rx="40" ry="9"/><ellipse cx="22" cy="-6" rx="25" ry="7"/></g>
+    <g class="cloud c2"><ellipse cx="0" cy="0" rx="28" ry="6"/><ellipse cx="-16" cy="-4" rx="18" ry="5"/></g>
+
+    <g class="phases">
+     <text x="20" y="338">PLAN</text>
+     <text x="20" y="252">BUILD</text>
+     <text x="20" y="162">LAUNCH</text>
+     <path d="M18 344 h60 M18 258 h60 M18 168 h78"/>
+    </g>
 
     <use href="#trail" class="trail-bed"/>
     <use href="#trail" class="trail-run"/>
 
     <g id="camps"></g>
 
-    <g class="flagpole"><path d="M452 56 V 14"/><path class="flag" d="M452 16 L486 25 L452 34Z"/></g>
+    <g class="flagpole"><path d="M400 60 V 16"/><path class="flag" d="M400 18 L436 28 L400 38Z"/></g>
 
     <g class="climber">
-     <animateMotion dur="13s" repeatCount="indefinite" rotate="0"><mpath href="#trail"/></animateMotion>
+     <animateMotion dur="15s" repeatCount="indefinite"><mpath href="#trail"/></animateMotion>
      <circle class="aura" r="13"/>
-     <g class="body">
-      <circle cx="0" cy="-12" r="4.2"/>
-      <path d="M0 -8 v8"/>
-      <path class="arm" d="M0 -5 l-7 4 M0 -5 l7 -3"/>
-      <path class="leg" d="M0 0 l-5 7 M0 0 l5 7"/>
-      <path class="pack" d="M-6 -8 h5 v7 h-5z"/>
-     </g>
+     <g class="body"><circle cx="0" cy="-12" r="4.2"/><path d="M0 -8 v8"/><path d="M0 -5 l-7 4 M0 -5 l7 -3"/><path d="M0 0 l-5 7 M0 0 l5 7"/><path class="pack" d="M-6 -8 h5 v7 h-5z"/></g>
+    </g>
+
+    <g class="legend">
+     <text x="430" y="300">Higher up:</text>
+     <text x="430" y="320">+ risk, capital, evidence</text>
+     <text x="430" y="338">+ value, if you get there</text>
     </g>
    </svg>
 
@@ -409,7 +421,7 @@ const res=[
   'Ran an end-to-end workstream engineering E. coli Nissle 1917, including Gibson Assembly, subcloning and HPLC-based yield measurement.']}];
 {const tr=document.getElementById('trail'),g=document.getElementById('camps'),pole=document.querySelector('.flagpole');
  if(tr&&g&&tr.getPointAtLength){
-  const L=tr.getTotalLength(),N=6,ic=[
+  const L=tr.getTotalLength(),N=6,pts=[[52,352],[242,318],[116,272],[300,228],[168,184],[330,142],[400,74]],ic=[
    'M-6 4 L0 -5 L6 4 Z M-6 4 H6',
    'M-1 -2 a4 4 0 1 0 .1 0 M2 1.5 L5.5 5',
    'M-6 -5 L-2 4 L2 -3 L6 5',
@@ -418,11 +430,11 @@ const res=[
    'M0 5 V-6 M0 -5 L7 -2.5 L0 0'];
   const camps=[];
   for(let i=0;i<N;i++){
-   const pt=tr.getPointAtLength(L*i/(N-1));
+   const q=[[52,352],[242,318],[116,272],[300,228],[330,142],[400,74]][i];const pt={x:q[0],y:q[1]};
    const el=document.createElementNS('http://www.w3.org/2000/svg','g');
    el.setAttribute('class','camp');
    el.setAttribute('transform','translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+')');
-   el.innerHTML='<circle class="ring" r="14"/><circle r="12"/><path d="'+ic[i]+'"/>';
+   el.innerHTML='<circle class="ring" r="14"/><circle r="13"/><text y="0.5">'+(i+1)+'</text>';
    g.appendChild(el);camps.push(el);
   }
   const chips=[...document.querySelectorAll('.pipe ol.stops li')];
@@ -433,7 +445,7 @@ const res=[
    camps[k].classList.add('on');chips[k]&&chips[k].classList.add('live');
    if(pole){if(k===N-1)pole.classList.add('up');if(k===0)pole.classList.remove('up');}
   };
-  step();setInterval(step,13000/N);
+  step();setInterval(step,15000/N);
  }}
 document.getElementById('jobs').innerHTML=jobs.map(job).join('');
 document.getElementById('lead').innerHTML=lead.map(job).join('');
