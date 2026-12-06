@@ -103,6 +103,9 @@ nav a{text-decoration:none;font-size:14px;opacity:.85;padding:6px 0}nav a:hover{
 .stat span{font-size:14px;color:var(--mute)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card.feat{background:var(--soft);border-color:var(--line)}
+.card.feat h3{font-size:21px;margin-bottom:10px}
+.card.feat p{font-size:15.5px}
 .card h3{font-size:18px;margin-bottom:6px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .tags span{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
@@ -158,7 +161,7 @@ footer small{display:block;margin-top:40px;opacity:.7;font-size:13px}
 </head>
 <body>
 <nav><div class="wrap"><b>Jiaqi (Jackie) Xu</b><span class="links" style="display:contents">
-<a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#journal">Journal</a><a href="#reading">Reading</a><a href="#contact">Contact</a></span></div></nav>
+<a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#education">Education</a><a href="#journal">Journal</a><a href="#reading">Reading</a><a href="#contact">Contact</a></span></div></nav>
 
 <header class="hero band">
  <div class="wrap">
@@ -220,30 +223,53 @@ footer small{display:block;margin-top:40px;opacity:.7;font-size:13px}
     <li><b>Base camp</b><span>Mechanism, target, a first construct</span></li>
     <li><b>Route-finding</b><span>Interviews, not assumptions</span></li>
     <li class="risk"><b>The crux</b><span>Funding, IP, feasibility — where most turn back</span></li>
-    <li><b>Evidence</b><span>Preclinical, then clinical</span></li>
-    <li><b>Approval</b><span>Regulators and payers</span></li>
-    <li><b>Summit</b><span>Commercialized, and in a patient’s hands</span></li>
+    <li><b>Evidence</b><span>Preclinical, then clinical trials</span></li>
+    <li><b>Approval</b><span>The regulator says yes — which is not the same as being used</span></li>
+    <li><b>Summit</b><span>Market access: a payer, a price, a clinic that adopts it</span></li>
    </ol>
-   <figcaption>No one summits alone, and the route is never the one on the map.</figcaption>
+   <figcaption>Approval is a ridge, not the summit. A product only arrives when someone adopts it and someone pays for it.</figcaption>
   </figure>
   </div>
  </div>
 </header>
+<section class="band" id="skills">
+ <div class="wrap">
+  <div class="sec-h"><h2>What I do</h2><p>I find out what customers actually need, then turn that into a way to reach them.</p></div>
+  <div class="grid2">
+   <article class="card feat">
+    <h3>Customer discovery</h3>
+    <p>I talk to the people who would buy, use or block a product, and come back with the thing nobody wrote down: the requirement, the buying criterion, the reason adoption stalls. NSF I-Corps trained, 10 interviews in a week at my fastest, with findings tracked in a CRM rather than a notebook.</p>
+    <div class="tags"><span>Interview design</span><span>Segment &amp; persona definition</span><span>Jobs to be done</span><span>Buying criteria</span><span>Adoption barriers</span><span>CRM &amp; pipeline tracking</span></div>
+   </article>
+   <article class="card feat">
+    <h3>Market &amp; go-to-market strategy</h3>
+    <p>I take that evidence and build the case: who to sell to first, through which channel, against whom, at what price. Technology trees and competitor and IP assessments for deep tech; entry mode, positioning and localization for a market a company has never sold into.</p>
+    <div class="tags"><span>Market &amp; competitive analysis</span><span>Technology tree analysis</span><span>Competitor &amp; IP assessment</span><span>Segment prioritization</span><span>Channel &amp; entry mode</span><span>Pricing models</span></div>
+   </article>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Also in the toolkit</h3><div class="tags" id="sk1"></div></div>
+   <div class="card"><h3>Technical &amp; analytical</h3><div class="tags" id="sk2"></div></div>
+  </div>
+  <div class="card" style="margin-top:20px"><h3>Languages</h3><div class="tags"><span>Mandarin Chinese · native</span><span>English · advanced</span><span>German · beginner</span></div></div>
+ </div>
+</section>
 
-<section class="band" id="experience">
+
+<section class="band alt" id="experience">
  <div class="wrap">
   <div class="stats">
-   <div class="stat"><b>20</b><span>customer discovery interviews in two weeks (NSF I-Corps team)</span></div>
-   <div class="stat"><b>200</b><span>industry contacts in a structured outreach pipeline</span></div>
-   <div class="stat"><b>Top 5.4%</b><span>of 1,000+ global teams, X-Culture</span></div>
-   <div class="stat"><b>RMB 20k</b><span>sponsorship secured for a 100+ person competition</span></div>
+   <div class="stat"><b>10</b><span>customer discovery interviews run in a single week at NSF I-Corps</span></div>
+   <div class="stat"><b>200</b><span>industry contacts in an outreach pipeline I designed and run</span></div>
+   <div class="stat"><b>Top 5.4%</b><span>of 1,000+ global teams, for a market entry strategy I led</span></div>
+   <div class="stat"><b>4</b><span>sectors researched for buying criteria: aerospace, healthcare, energy, government</span></div>
   </div>
   <div class="sec-h"><h2>Commercialization &amp; strategy</h2><p>Account research, customer discovery and go-to-market work on deep tech and life-science ventures.</p></div>
   <div class="jobs" id="jobs"></div>
  </div>
 </section>
 
-<section class="band alt" id="leadership">
+<section class="band" id="leadership">
  <div class="wrap">
   <div class="sec-h"><h2>Leadership &amp; industry engagement</h2></div>
   <div class="jobs" id="lead"></div>
@@ -251,7 +277,7 @@ footer small{display:block;margin-top:40px;opacity:.7;font-size:13px}
 </section>
 
 
-<section class="band alt" id="projects">
+<section class="band" id="projects">
  <div class="wrap">
   <div class="sec-h"><h2>Undergraduate research portfolio</h2><p>Six projects from my B.S. in Biotechnology at GTIIT: synthetic biology, molecular biology and bioinformatics. Each card opens the original report, poster or deck.</p></div>
 
@@ -272,14 +298,14 @@ footer small{display:block;margin-top:40px;opacity:.7;font-size:13px}
  </div>
 </section>
 
-<section class="band" id="research">
+<section class="band alt" id="research">
  <div class="wrap">
   <div class="sec-h"><h2>Research &amp; quantitative analysis</h2><p>Undergraduate research at GTIIT that built my technical foundation.</p></div>
   <div class="jobs" id="res"></div>
  </div>
 </section>
 
-<section class="band alt" id="education">
+<section class="band" id="education">
  <div class="wrap">
   <div class="sec-h"><h2>Education</h2></div>
   <div class="grid2">
@@ -289,17 +315,6 @@ footer small{display:block;margin-top:40px;opacity:.7;font-size:13px}
    <div class="card"><small class="when">2026</small><h3>Guangdong Technion–Israel Institute of Technology</h3>
     <p style="margin:0">B.S., Biotechnology · Leadership Award · Vice Chancellor’s List · Dean’s List</p></div>
   </div>
- </div>
-</section>
-
-<section class="band" id="skills">
- <div class="wrap">
-  <div class="sec-h"><h2>Skills &amp; languages</h2></div>
-  <div class="grid2">
-   <div class="card"><h3>Commercial &amp; relationship</h3><div class="tags" id="sk1"></div></div>
-   <div class="card"><h3>Technical &amp; analytical</h3><div class="tags" id="sk2"></div></div>
-  </div>
-  <div class="card" style="margin-top:20px"><h3>Languages</h3><div class="tags"><span>Mandarin Chinese · native</span><span>English · advanced</span><span>German · beginner</span></div></div>
  </div>
 </section>
 
@@ -395,7 +410,7 @@ document.getElementById('jobs').innerHTML=jobs.map(job).join('');
 document.getElementById('lead').innerHTML=lead.map(job).join('');
 document.getElementById('res').innerHTML=res.map(job).join('');
 const tag=a=>a.map(s=>`<span>${esc(s)}</span>`).join('');
-document.getElementById('sk1').innerHTML=tag(['Strategic Account Research','Customer Discovery','Stakeholder Engagement','CRM & Pipeline Tracking','Partner Outreach','Client Needs Assessment','Market & Competitive Analysis','Technology Commercialization']);
+document.getElementById('sk1').innerHTML=tag(['Strategic Account Research','Stakeholder Engagement','Partner Outreach','Client Needs Assessment','Technology Commercialization','Negotiation','Project Management','Cross-functional collaboration']);
 document.getElementById('sk2').innerHTML=tag(['Technology Tree Analysis','Python','R','MATLAB','Excel','AlphaFold','HADDOCK','HPLC Data Analysis','Dose–Response Modeling','Regression','Data Visualization','DCF, NPV/IRR']);
 
 const basal=[['Native (pkynB)',141,140],['pBADM',150,133],['T7',14435,14755],['pGapA-control',29243,29783],['pGapA-1.0',29243,10435],['pGapA-2.0',5968,4334]];
