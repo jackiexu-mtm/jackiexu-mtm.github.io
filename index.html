@@ -41,9 +41,25 @@ nav a{text-decoration:none;font-size:14px;opacity:.85;padding:6px 0}nav a:hover{
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:#b9cbe6}
 .facts span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
-.pic svg{width:100%;height:auto;display:block}
-.pic text{font:600 13px Inter,sans-serif;fill:#fff}
-.pulse{animation:move 6s linear infinite}@keyframes move{from{offset-distance:0%}to{offset-distance:100%}}
+.pipe{margin:0;background:#0b2144;border:1px solid #ffffff1f;border-radius:18px;padding:clamp(18px,2.4vw,26px)}
+.pipe figcaption{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8fb6ea;margin-bottom:18px}
+.pipe ol{list-style:none;margin:0;padding:0;position:relative}
+.pipe ol::before{content:"";position:absolute;left:17px;top:18px;bottom:22px;width:2px;background:linear-gradient(#cfe2fb,#ff6a4d)}
+.pipe li{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding-bottom:16px}
+.pipe li:last-child{padding-bottom:0}
+.dot{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:#0b2144;border:2px solid #cfe2fb;display:grid;place-items:center}
+.dot svg{width:19px;height:19px;fill:none;stroke:#cfe2fb;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pipe li.gap .dot{border-color:var(--accent);border-style:dashed}
+.pipe li.gap .dot svg{stroke:var(--accent)}
+.pipe li:last-child .dot{background:var(--accent);border-color:var(--accent)}
+.pipe li:last-child .dot svg{stroke:#1a0a05}
+.pipe b{display:block;font-family:"Instrument Sans",Inter,sans-serif;font-size:16px;color:#fff;line-height:1.3}
+.pipe em{display:block;font-style:normal;font-size:14px;line-height:1.45;color:#b9cbe6;margin-top:2px}
+.pipe li.gap em{color:#ffb6a3}
+.spark{position:absolute;left:12px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff33;animation:flow 9s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes flow{0%{top:12px;opacity:0}6%{opacity:1}94%{opacity:1}100%{top:calc(100% - 24px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.spark{display:none}}
+.loop{margin:18px 0 0;padding-top:16px;border-top:1px solid #ffffff1f;font-size:14px;color:#8fb6ea}
 .sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:28px}
 .sec-h h2{font-size:clamp(28px,3.4vw,40px)}
 .sec-h p{margin:0;color:var(--mute);max-width:36em}
@@ -132,35 +148,24 @@ footer small{display:block;margin-top:40px;opacity:.7;font-size:13px}
    </div>
    <div class="facts"><span>Berkeley, CA</span><span>Graduating Jun 2027</span><span>Available Jul 2027</span></div>
   </div>
-  <div class="pic" aria-hidden="true">
-   <svg viewBox="0 0 560 380">
-    <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3f73"/><stop offset="1" stop-color="#0f2a52"/></linearGradient>
-     <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2fb"/><stop offset="1" stop-color="#8fb6ea"/></linearGradient>
-     <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a70"/><stop offset="1" stop-color="#ff6a4d"/></linearGradient>
-    </defs>
-    <rect x="0" y="0" width="560" height="380" rx="22" fill="url(#sky)"/>
-    <circle cx="470" cy="78" r="34" fill="#ff6a4d" opacity=".9"/>
-    <rect x="0" y="300" width="560" height="80" fill="#0a1f3f"/>
-    <!-- bench -->
-    <rect x="30" y="250" width="150" height="16" rx="4" fill="#cfe2fb"/><rect x="40" y="266" width="10" height="38" fill="#8fb6ea"/><rect x="160" y="266" width="10" height="38" fill="#8fb6ea"/>
-    <path d="M86 150h28v38l30 52a10 10 0 0 1-9 14H65a10 10 0 0 1-9-14l30-52z" fill="url(#glass)"/>
-    <path d="M70 222h60l12 20a8 8 0 0 1-7 12H65a8 8 0 0 1-7-12z" fill="url(#liq)"/>
-    <rect x="82" y="142" width="36" height="10" rx="3" fill="#ffffff"/>
-    <circle cx="96" cy="234" r="4" fill="#fff" opacity=".7"/><circle cx="110" cy="242" r="3" fill="#fff" opacity=".6"/>
-    <text x="62" y="128">Bench</text>
-    <!-- market -->
-    <rect x="390" y="170" width="140" height="134" fill="#cfe2fb"/>
-    <path d="M380 170h160l-14-34H394z" fill="#ff6a4d"/>
-    <rect x="410" y="200" width="44" height="40" fill="#0f2a52"/><rect x="470" y="200" width="44" height="104" fill="#1c3f73"/>
-    <rect x="410" y="252" width="10" height="34" fill="#ff6a4d"/><rect x="424" y="240" width="10" height="46" fill="#ff6a4d"/><rect x="438" y="226" width="10" height="60" fill="#ff6a4d"/>
-    <text x="428" y="124">Market</text>
-    <!-- bridge -->
-    <path id="span" d="M180 250 C 260 150, 320 150, 390 220" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
-    <g fill="#ff6a4d" stroke="#fff" stroke-width="3"><circle cx="232" cy="196" r="9"/><circle cx="286" cy="176" r="9"/><circle cx="340" cy="186" r="9"/></g>
-    <g font-size="12"><text x="196" y="226">Research</text><text x="250" y="160">Discovery</text><text x="328" y="216">Go-to-market</text></g>
-    <circle r="7" fill="#fff" class="pulse" style="offset-path:path('M180 250 C 260 150, 320 150, 390 220')"/>
-   </svg>
+  <figure class="pipe" aria-label="The translational path from bench to market">
+   <figcaption>Bench to market</figcaption>
+   <ol>
+    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M9 3h6v5l5 9a3 3 0 0 1-3 5H7a3 3 0 0 1-3-5l5-9z"/></svg></span>
+     <div><b>Discovery at the bench</b><em>Mechanism, target, a first construct that works.</em></div></li>
+    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M11 3a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm6.5 14.5L22 22"/></svg></span>
+     <div><b>The unmet need</b><em>Interviews, not assumptions: who hurts, how much, who pays.</em></div></li>
+    <li class="gap"><span class="dot"><svg viewBox="0 0 24 24"><path d="M3 8v4a9 9 0 0 0 18 0V8"/><path d="M3 8h18"/></svg></span>
+     <div><b>The valley of death</b><em>Where good science stalls: funding, IP, feasibility, a team.</em></div></li>
+    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 18V9m5 9V5m5 13v-6m5 6V8"/></svg></span>
+     <div><b>Evidence</b><em>Preclinical then clinical. Does it work, and is it safe.</em></div></li>
+    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></svg></span>
+     <div><b>Regulatory &amp; reimbursement</b><em>A pathway, a payer, a price someone will actually pay.</em></div></li>
+    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M4 9l2-4h12l2 4"/><path d="M10 20v-6h4v6"/></svg></span>
+     <div><b>Market, and the patient</b><em>Adoption, channel, and the person it was always for.</em></div></li>
+   </ol>
+   <p class="loop">Translation is a loop, not a line. Every stage sends you back to the need.</p>
+  </figure>
   </div>
  </div>
 </header>
@@ -298,6 +303,7 @@ const res=[
  {when:'May 2025 – Oct 2025',place:'GTIIT, China',title:'Undergraduate Researcher',org:'Engineered Probiotics – Experimental Data Integration',pts:[
   'Integrated multi-assay data (microplate, HPLC, ROS, lifespan assays, confocal imaging) to assess naringenin production and antioxidant effects in C. elegans.',
   'Ran an end-to-end workstream engineering E. coli Nissle 1917, including Gibson Assembly, subcloning and HPLC-based yield measurement.']}];
+{const ol=document.querySelector('.pipe ol');const sp=document.createElement('span');sp.className='spark';ol.appendChild(sp);}
 document.getElementById('jobs').innerHTML=jobs.map(job).join('');
 document.getElementById('lead').innerHTML=lead.map(job).join('');
 document.getElementById('res').innerHTML=res.map(job).join('');
