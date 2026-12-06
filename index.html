@@ -41,25 +41,51 @@ nav a{text-decoration:none;font-size:14px;opacity:.85;padding:6px 0}nav a:hover{
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-size:14px;color:#b9cbe6}
 .facts span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:middle}
-.pipe{margin:0;background:#0b2144;border:1px solid #ffffff1f;border-radius:18px;padding:clamp(18px,2.4vw,26px)}
-.pipe figcaption{font:600 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8fb6ea;margin-bottom:18px}
-.pipe ol{list-style:none;margin:0;padding:0;position:relative}
-.pipe ol::before{content:"";position:absolute;left:17px;top:18px;bottom:22px;width:2px;background:linear-gradient(#cfe2fb,#ff6a4d)}
-.pipe li{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding-bottom:16px}
-.pipe li:last-child{padding-bottom:0}
-.dot{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:#0b2144;border:2px solid #cfe2fb;display:grid;place-items:center}
-.dot svg{width:19px;height:19px;fill:none;stroke:#cfe2fb;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.pipe li.gap .dot{border-color:var(--accent);border-style:dashed}
-.pipe li.gap .dot svg{stroke:var(--accent)}
-.pipe li:last-child .dot{background:var(--accent);border-color:var(--accent)}
-.pipe li:last-child .dot svg{stroke:#1a0a05}
-.pipe b{display:block;font-family:"Instrument Sans",Inter,sans-serif;font-size:16px;color:#fff;line-height:1.3}
-.pipe em{display:block;font-style:normal;font-size:14px;line-height:1.45;color:#b9cbe6;margin-top:2px}
-.pipe li.gap em{color:#ffb6a3}
-.spark{position:absolute;left:12px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #ffffff33;animation:flow 9s cubic-bezier(.6,0,.4,1) infinite}
-@keyframes flow{0%{top:12px;opacity:0}6%{opacity:1}94%{opacity:1}100%{top:calc(100% - 24px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.spark{display:none}}
-.loop{margin:18px 0 0;padding-top:16px;border-top:1px solid #ffffff1f;font-size:14px;color:#8fb6ea}
+.pipe{margin:0;background:#0b2144;border:1px solid #ffffff1f;border-radius:18px;padding:clamp(14px,2vw,22px)}
+.scene{display:block;width:100%;height:auto;border-radius:12px}
+.sundisc{fill:#ff8a70}
+.stars circle{fill:#cfe2fb;opacity:.5;animation:twinkle 4s ease-in-out infinite}
+.stars circle:nth-child(2){animation-delay:1.1s}.stars circle:nth-child(3){animation-delay:2.2s}
+.stars circle:nth-child(4){animation-delay:.6s}.stars circle:nth-child(5){animation-delay:3s}
+@keyframes twinkle{0%,100%{opacity:.18}50%{opacity:.7}}
+.ridge.far{fill:url(#rock2);opacity:.75}
+.ridge.near{fill:url(#rock)}
+.snow{fill:#eaf3ff}
+.cloud ellipse{fill:#cfe2fb;opacity:.16}
+.c1{animation:drift 26s linear infinite}
+.c2{animation:drift 38s linear infinite;animation-delay:-12s}
+@keyframes drift{from{transform:translate(-80px,150px)}to{transform:translate(620px,118px)}}
+.trail-bed{fill:none;stroke:#0a1c38;stroke-width:8;stroke-linecap:round;opacity:.85}
+.trail-run{fill:none;stroke:#ff6a4d;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:7 11;animation:climb 1.5s linear infinite}
+@keyframes climb{to{stroke-dashoffset:-18}}
+.camp circle{fill:#0b2144;stroke:#cfe2fb;stroke-width:2.2}
+.camp path{fill:none;stroke:#cfe2fb;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.camp.on circle{stroke:var(--accent);fill:#30202c}
+.camp.on path{stroke:var(--accent)}
+.camp .ring{fill:none;stroke:var(--accent);stroke-width:2;opacity:0}
+.camp.on .ring{animation:ping 1.2s ease-out}
+@keyframes ping{from{r:14;opacity:.9}to{r:28;opacity:0}}
+.climber .body path{fill:none;stroke:#0b2144;stroke-width:2;stroke-linecap:round}
+.climber .body circle{fill:#fff}
+.climber .pack{fill:var(--accent);stroke:none}
+.climber .aura{fill:#fff;opacity:.16}
+.flagpole path{stroke:#eaf3ff;stroke-width:2;fill:none}
+.flagpole{opacity:0}
+.flagpole.up{animation:plant .7s ease-out forwards}
+@keyframes plant{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.flag{fill:var(--accent);stroke:none;transform-origin:452px 25px;animation:wave 2.4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
+.pipe ol.stops{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:16px 0 0;padding:0}
+.pipe ol.stops li{border-top:2px solid #26477c;padding-top:8px;transition:border-color .4s}
+.pipe ol.stops li.risk{border-top-color:var(--accent)}
+.pipe ol.stops li.live{border-top-color:#fff}
+.pipe ol.stops li.live b{color:#fff}
+.pipe ol.stops b{display:block;font-family:"Instrument Sans",Inter,sans-serif;font-size:15px;color:#dce9fa}
+.pipe ol.stops span{display:block;font-size:13px;line-height:1.35;color:#9fb8d8;margin-top:1px}
+.pipe ol.stops li.risk span{color:#ffb6a3}
+.pipe figcaption{margin-top:16px;padding-top:14px;border-top:1px solid #ffffff1f;font-size:14px;color:#8fb6ea}
+@media(max-width:420px){.pipe ol.stops{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.trail-run,.cloud,.stars circle,.flag{animation:none}.flagpole{opacity:1}}
 .sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:28px}
 .sec-h h2{font-size:clamp(28px,3.4vw,40px)}
 .sec-h p{margin:0;color:var(--mute);max-width:36em}
@@ -148,23 +174,57 @@ footer small{display:block;margin-top:40px;opacity:.7;font-size:13px}
    </div>
    <div class="facts"><span>Berkeley, CA</span><span>Graduating Jun 2027</span><span>Available Jul 2027</span></div>
   </div>
-  <figure class="pipe" aria-label="The translational path from bench to market">
-   <figcaption>Bench to market</figcaption>
-   <ol>
-    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M9 3h6v5l5 9a3 3 0 0 1-3 5H7a3 3 0 0 1-3-5l5-9z"/></svg></span>
-     <div><b>Discovery at the bench</b><em>Mechanism, target, a first construct that works.</em></div></li>
-    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M11 3a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm6.5 14.5L22 22"/></svg></span>
-     <div><b>The unmet need</b><em>Interviews, not assumptions: who hurts, how much, who pays.</em></div></li>
-    <li class="gap"><span class="dot"><svg viewBox="0 0 24 24"><path d="M3 8v4a9 9 0 0 0 18 0V8"/><path d="M3 8h18"/></svg></span>
-     <div><b>The valley of death</b><em>Where good science stalls: funding, IP, feasibility, a team.</em></div></li>
-    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 18V9m5 9V5m5 13v-6m5 6V8"/></svg></span>
-     <div><b>Evidence</b><em>Preclinical then clinical. Does it work, and is it safe.</em></div></li>
-    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></svg></span>
-     <div><b>Regulatory &amp; reimbursement</b><em>A pathway, a payer, a price someone will actually pay.</em></div></li>
-    <li><span class="dot"><svg viewBox="0 0 24 24"><path d="M4 9h16v11H4z"/><path d="M4 9l2-4h12l2 4"/><path d="M10 20v-6h4v6"/></svg></span>
-     <div><b>Market, and the patient</b><em>Adoption, channel, and the person it was always for.</em></div></li>
+  <figure class="pipe" aria-label="An animated climb from base camp to a summit, standing for the path from bench to commercialization">
+   <svg class="scene" viewBox="0 0 560 320" role="img">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132c54"/><stop offset="1" stop-color="#0b2144"/></linearGradient>
+     <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4f85"/><stop offset="1" stop-color="#16325d"/></linearGradient>
+     <linearGradient id="rock2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22406f"/><stop offset="1" stop-color="#132a4e"/></linearGradient>
+     <radialGradient id="sunglow"><stop offset="0" stop-color="#ff6a4d" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a4d" stop-opacity="0"/></radialGradient>
+     <path id="trail" d="M44 286 C 110 280, 120 252, 170 246 S 214 214, 250 212 S 286 176, 322 170 S 360 128, 396 118 S 430 72, 452 56"/>
+    </defs>
+
+    <rect x="0" y="0" width="560" height="320" rx="12" fill="url(#sky)"/>
+    <circle class="sun" cx="452" cy="56" r="72" fill="url(#sunglow)"/>
+    <circle class="sundisc" cx="452" cy="56" r="17"/>
+    <g class="stars"><circle cx="90" cy="48" r="1.4"/><circle cx="160" cy="30" r="1.1"/><circle cx="250" cy="62" r="1.3"/><circle cx="320" cy="34" r="1"/><circle cx="110" cy="96" r="1.1"/></g>
+
+    <path class="ridge far" d="M0 300 L120 160 L200 230 L300 120 L380 206 L470 96 L560 190 L560 320 L0 320Z"/>
+    <path class="ridge near" d="M0 320 L80 250 L150 282 L240 198 L300 240 L360 170 L420 206 L452 56 L500 150 L560 110 L560 320Z"/>
+    <path class="snow" d="M452 56 L470 110 L458 104 L448 116 L438 102 L428 110Z"/>
+
+    <g class="cloud c1"><ellipse cx="0" cy="0" rx="34" ry="8"/><ellipse cx="18" cy="-5" rx="22" ry="7"/></g>
+    <g class="cloud c2"><ellipse cx="0" cy="0" rx="26" ry="6"/><ellipse cx="-14" cy="-4" rx="17" ry="5"/></g>
+
+    <use href="#trail" class="trail-bed"/>
+    <use href="#trail" class="trail-run"/>
+
+    <g id="camps"></g>
+
+    <g class="flagpole"><path d="M452 56 V 14"/><path class="flag" d="M452 16 L486 25 L452 34Z"/></g>
+
+    <g class="climber">
+     <animateMotion dur="13s" repeatCount="indefinite" rotate="0"><mpath href="#trail"/></animateMotion>
+     <circle class="aura" r="13"/>
+     <g class="body">
+      <circle cx="0" cy="-12" r="4.2"/>
+      <path d="M0 -8 v8"/>
+      <path class="arm" d="M0 -5 l-7 4 M0 -5 l7 -3"/>
+      <path class="leg" d="M0 0 l-5 7 M0 0 l5 7"/>
+      <path class="pack" d="M-6 -8 h5 v7 h-5z"/>
+     </g>
+    </g>
+   </svg>
+
+   <ol class="stops">
+    <li><b>Base camp</b><span>Mechanism, target, a first construct</span></li>
+    <li><b>Route-finding</b><span>Interviews, not assumptions</span></li>
+    <li class="risk"><b>The crux</b><span>Funding, IP, feasibility — where most turn back</span></li>
+    <li><b>Evidence</b><span>Preclinical, then clinical</span></li>
+    <li><b>Approval</b><span>Regulators and payers</span></li>
+    <li><b>Summit</b><span>Commercialized, and in a patient’s hands</span></li>
    </ol>
-   <p class="loop">Translation is a loop, not a line. Every stage sends you back to the need.</p>
+   <figcaption>No one summits alone, and the route is never the one on the map.</figcaption>
   </figure>
   </div>
  </div>
@@ -303,7 +363,34 @@ const res=[
  {when:'May 2025 – Oct 2025',place:'GTIIT, China',title:'Undergraduate Researcher',org:'Engineered Probiotics – Experimental Data Integration',pts:[
   'Integrated multi-assay data (microplate, HPLC, ROS, lifespan assays, confocal imaging) to assess naringenin production and antioxidant effects in C. elegans.',
   'Ran an end-to-end workstream engineering E. coli Nissle 1917, including Gibson Assembly, subcloning and HPLC-based yield measurement.']}];
-{const ol=document.querySelector('.pipe ol');const sp=document.createElement('span');sp.className='spark';ol.appendChild(sp);}
+{const tr=document.getElementById('trail'),g=document.getElementById('camps'),pole=document.querySelector('.flagpole');
+ if(tr&&g&&tr.getPointAtLength){
+  const L=tr.getTotalLength(),N=6,ic=[
+   'M-6 4 L0 -5 L6 4 Z M-6 4 H6',
+   'M-1 -2 a4 4 0 1 0 .1 0 M2 1.5 L5.5 5',
+   'M-6 -5 L-2 4 L2 -3 L6 5',
+   'M-5 5 V0 M-1.7 5 V-5 M1.7 5 V-2 M5 5 V-4',
+   'M-4 -5 H2 L5 -2 V5 H-4 Z M-1.5 1 L0 2.5 L2.5 -0.5',
+   'M0 5 V-6 M0 -5 L7 -2.5 L0 0'];
+  const camps=[];
+  for(let i=0;i<N;i++){
+   const pt=tr.getPointAtLength(L*i/(N-1));
+   const el=document.createElementNS('http://www.w3.org/2000/svg','g');
+   el.setAttribute('class','camp');
+   el.setAttribute('transform','translate('+pt.x.toFixed(1)+','+pt.y.toFixed(1)+')');
+   el.innerHTML='<circle class="ring" r="14"/><circle r="12"/><path d="'+ic[i]+'"/>';
+   g.appendChild(el);camps.push(el);
+  }
+  const chips=[...document.querySelectorAll('.pipe ol.stops li')];
+  let k=-1;
+  const step=()=>{
+   if(k>=0){camps[k].classList.remove('on');chips[k]&&chips[k].classList.remove('live');}
+   k=(k+1)%N;
+   camps[k].classList.add('on');chips[k]&&chips[k].classList.add('live');
+   if(pole){if(k===N-1)pole.classList.add('up');if(k===0)pole.classList.remove('up');}
+  };
+  step();setInterval(step,13000/N);
+ }}
 document.getElementById('jobs').innerHTML=jobs.map(job).join('');
 document.getElementById('lead').innerHTML=lead.map(job).join('');
 document.getElementById('res').innerHTML=res.map(job).join('');
